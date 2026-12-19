@@ -1,0 +1,2 @@
+chromadb>=0.6.3
+qdrant-client>=1.12.1

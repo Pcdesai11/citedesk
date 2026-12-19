@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How many PTO days do full-time employees get?",
+    "must_sources": ["employee-handbook"],
+    "must_include": ["18"]
+  },
+  {
+    "question": "What is the SEV-1 acknowledgment time?",
+    "must_sources": ["engineering-oncall", "incident-response"],
+    "must_include": ["15"]
+  },
+  {
+    "question": "Where must production secrets be stored?",
+    "must_sources": ["security-policy"],
+    "must_include": ["Vault"]
+  },
+  {
+    "question": "When does the 401k match begin?",
+    "must_sources": ["benefits-guide"],
+    "must_include": ["90"]
+  },
+  {
+    "question": "What is the Growth plan API rate limit?",
+    "must_sources": ["product-faq"],
+    "must_include": ["120"]
+  },
+  {
+    "question": "How much is the daily meal cap during travel?",
+    "must_sources": ["employee-handbook"],
+    "must_include": ["75"]
+  },
+  {
+    "question": "How long is birthing parent parental leave?",
+    "must_sources": ["benefits-guide"],
+    "must_include": ["16"]
+  },
+  {
+    "question": "Who can declare a Helios production incident?",
+    "must_sources": ["incident-response"],
+    "must_include": ["engineer"]
+  }
+]

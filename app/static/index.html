@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citedesk · Internal knowledge</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="mark">C</span>
+          <div>
+            <strong>Citedesk</strong>
+            <small>Helios Labs internal docs</small>
+          </div>
+        </div>
+        <p class="lede">
+          Hybrid retrieval over the company wiki. Dense vectors and BM25 are fused,
+          reranked, then every citation is checked against the source chunk.
+        </p>
+        <div class="stat-grid" id="stats">
+          <div><b id="stat-docs">—</b><span>documents</span></div>
+          <div><b id="stat-chunks">—</b><span>chunks</span></div>
+          <div><b id="stat-store">—</b><span>vector store</span></div>
+          <div><b id="stat-gen">—</b><span>generator</span></div>
+        </div>
+        <h2>Indexed corpus</h2>
+        <ul class="docs" id="docs"></ul>
+        <div class="rail-actions">
+          <button type="button" id="reingest">Rebuild index</button>
+          <button type="button" id="run-eval">Run eval set</button>
+        </div>
+        <p class="hint" id="backend-hint"></p>
+      </aside>
+
+      <main>
+        <header class="top">
+          <div>
+            <p class="eyebrow">Ask the handbook, runbooks, and policies</p>
+            <h1>Grounded answers, with receipts.</h1>
+          </div>
+        </header>
+
+        <form id="ask" class="ask">
+          <textarea
+            id="question"
+            rows="3"
+            placeholder="How many PTO days do full-time employees get?"
+            required
+          ></textarea>
+          <div class="ask-row">
+            <div class="chips" id="chips"></div>
+            <button type="submit">Search and cite</button>
+          </div>
+        </form>
+
+        <section class="result hidden" id="result">
+          <div class="answer-card">
+            <div class="answer-meta">
+              <span class="pill" id="grounded-pill">grounded</span>
+              <span id="latency"></span>
+            </div>
+            <p id="answer"></p>
+          </div>
+          <div class="split">
+            <section>
+              <h2>Verified citations</h2>
+              <div id="citations"></div>
+            </section>
+            <section>
+              <h2>Retrieval trace</h2>
+              <div class="tabs" id="trace-tabs">
+                <button type="button" data-tab="reranked" class="active">Reranked</button>
+                <button type="button" data-tab="fused">RRF fused</button>
+                <button type="button" data-tab="dense">Dense</button>
+                <button type="button" data-tab="bm25">BM25</button>
+              </div>
+              <div id="trace"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="eval hidden" id="eval">
+          <h2>Gold-set evaluation</h2>
+          <p id="eval-summary"></p>
+          <div id="eval-rows"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
